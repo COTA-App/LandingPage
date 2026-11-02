@@ -17,8 +17,6 @@ export const config = {
    */
   /** Instalador de Windows. Nombre fijo: siempre baja la última versión publicada. */
   descargaExe: 'https://github.com/COTA-App/Downloads/releases/latest/download/Cota-Instalador.exe',
-  /** Ficha de Cota en Microsoft Store. Mientras esté vacío, el botón dice "Próximamente". */
-  microsoftStore: 'https://apps.microsoft.com/detail/9N9WT9VWB77D',
   /**
    * Cómo es cada plan, para las condiciones del servicio (los precios no se publican: se acuerdan con
    * cada estudio). Tienen que coincidir con NIVELES de paquetes/compartido/src/planes.ts.
