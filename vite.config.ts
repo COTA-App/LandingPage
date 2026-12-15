@@ -9,6 +9,25 @@ import { config } from './src/config.ts'
  *   <!-- no:clave --> … <!-- /no -->   se deja solo si el valor está vacío
  */
 
+const pesos = (n: number) => n.toLocaleString('es-AR')
+/** Redondeado a la centena: 299.000 / 12 → "24.900". */
+const centena = (n: number) => pesos(Math.round(n / 100) * 100)
+
+/** Los valores de cada plan para el HTML: `{{estudioMensual}}`, `{{estudioPorPersona}}`, `{{estudioPersonas}}`… */
+function valoresDePlanes(): Record<string, string> {
+  const { independiente, estudio, estudioPlus } = config.planes
+  const valores: Record<string, string> = { independientePcs: String(independiente.pcs) }
+  for (const [nombre, plan] of Object.entries({ independiente, estudio, estudioPlus })) {
+    valores[`${nombre}Mensual`] = pesos(plan.mensualArs)
+    valores[`${nombre}Anual`] = pesos(plan.anualArs)
+  }
+  for (const [nombre, plan] of Object.entries({ estudio, estudioPlus })) {
+    valores[`${nombre}Personas`] = String(plan.personas)
+    valores[`${nombre}PorPersona`] = centena(plan.mensualArs / plan.personas)
+  }
+  return valores
+}
+
 /** Adónde lleva "Pedí una demo": WhatsApp con el mensaje ya escrito, o si no hay número, un mail. */
 function linkDemo(contacto: string): string {
   const numero = config.whatsapp.replace(/\D/g, '')
@@ -23,9 +42,7 @@ function completarConfig(): Plugin {
     ...Object.fromEntries(Object.entries(config).map(([k, v]) => [k, String(v)])),
     contacto,
     demo: linkDemo(contacto),
-    independientePcs: String(config.planes.independiente.pcs),
-    estudioPersonas: String(config.planes.estudio.personas),
-    estudioPlusPersonas: String(config.planes.estudioPlus.personas),
+    ...valoresDePlanes(),
     anio: String(new Date().getFullYear())
   }
   return {

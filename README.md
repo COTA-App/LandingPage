@@ -36,9 +36,11 @@ npm run preview   # sirve dist/ para revisarlo
 - Describen lo que hace Cota 3 de verdad: la cuenta, los proyectos en la nube, compartir, la prueba, la suscripción y qué pasa al dejar de pagar. Si eso cambia en la app o en el servidor, hay que actualizar el texto.
 - Cada vez que cambie el texto, actualizar `privacidadActualizada` o `terminosActualizados` en `src/config.ts`. El email de contacto es `emailPrivacidad`.
 
-## Descarga del instalador
+## Descarga
 
-El botón apunta a `https://github.com/COTA-App/Downloads/releases/latest/download/Cota-Instalador.exe`:
+*Probala gratis*, en la portada, lleva a la ficha de Microsoft Store (`microsoftStore` en `src/config.ts`). El instalador está solo en `descargar.html`, que no está enlazada.
+
+El botón de `descargar.html` apunta a `https://github.com/COTA-App/Downloads/releases/latest/download/Cota-Instalador.exe`:
 - `Downloads` es un repo **público** que solo tiene releases. El repo de la app es privado y sus descargas piden login.
 - `npm run release`, en el repo de Cota, sube ahí una copia del instalador con ese nombre fijo, así el link siempre baja la última versión.
 
